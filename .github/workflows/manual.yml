@@ -1,0 +1,12 @@
+name: manual_trigger
+on:
+  workflow_dispatch:
+
+jobs:
+  manual_trigger:
+    runs-on: ubuntu_latest
+    steps:
+      - name: provide environment
+        run: |
+          read -r -p "Enter Environment Name" environment
+          echo "environment name is $environment"
