@@ -3,10 +3,11 @@ on:
   workflow_dispatch:
 jobs:
   matrix_build:
-    runs-on: ubuntu-latest
     strategy:
       matrix:
         python: ['3.10', '3.11', '3.12']
+        os: ['ubuntu-latest','ubuntu-22.04']
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout the code
         uses: actions/checkout@v4
