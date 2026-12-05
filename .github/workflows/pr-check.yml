@@ -1,0 +1,14 @@
+name: pr-check
+on:
+  pull_request:
+    branches:
+      - 'main'
+    types: 
+      - opened
+      - synchronize
+jobs:
+  pull_request:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "print job name"
+        run: "echo 'PR check running for branch: $GITHUB_HEAD_REF'"
