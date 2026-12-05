@@ -4,7 +4,7 @@ on:
 jobs:
   matrix_build:
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
         python: ['3.10', '3.11', '3.12']
         os: ['ubuntu-latest','ubuntu-22.04']
