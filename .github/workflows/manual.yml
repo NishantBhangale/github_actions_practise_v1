@@ -11,7 +11,7 @@ jobs:
   manual_trigger:
     runs-on: ubuntu-latest
     steps:
-      - name: provide environment
-        run: |
-          read -r -p "Enter Environment Name" environment
-          echo "environment name is $environment"
+      - name: Provide environment
+        env:
+          ENVIRONMENT: ${{ inputs.environment }}
+        run: echo "Environment name is $ENVIRONMENT"
