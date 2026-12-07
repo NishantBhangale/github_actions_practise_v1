@@ -1,0 +1,13 @@
+name: platform
+on: 
+  workflow_dispatch:
+jobs:
+  platform:
+    runs-on: ubuntu-latest
+    steps:
+      - name: check the versions
+        run: |
+          echo "Docker:- $(docker version)"
+          echo "Python:- $(python3 --version)"
+          echo "Node:- $(node -v)"
+          echo "Git:- $(git --version)"
