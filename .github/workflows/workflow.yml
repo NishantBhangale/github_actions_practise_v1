@@ -8,25 +8,22 @@ jobs:
     steps:
       - name: Print runner details
         run: | 
-            run: |
-              echo "OS Name: $(uname -s)"
-              echo "Hostname: $(hostname)"
-              echo "Current User: $(whoami)"
+            echo "OS Name: $(uname -s)"
+            echo "Hostname: $(hostname)"
+            echo "Current User: $(whoami)"
   infra_info_2:
     runs-on: windows-latest
     steps:
       - name: Print runner details
         run: | 
-            run: |
-              echo "OS Name: $(uname -s)"
-              echo "Hostname: $(hostname)"
-              echo "Current User: $(whoami)"
+            echo "OS Name: $(uname -s)"
+            echo "Hostname: $(hostname)"
+            echo "Current User: $(whoami)"
   infra_info_3:
     runs-on: macos-latest
     steps:
       - name: Print runner details
         run: | 
-            run: |
-              echo "OS Name: $(uname -s)"
-              echo "Hostname: $(hostname)"
-              echo "Current User: $(whoami)"
+            echo "OS Name: $(uname -s)"
+            echo "Hostname: $(hostname)"
+            echo "Current User: $(whoami)"
