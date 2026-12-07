@@ -7,7 +7,7 @@ jobs:
     steps:
       - name: check the versions
         run: |
-          echo "Docker:- $(docker version)"
+          echo "Docker:- $(docker --version)"
           echo "Python:- $(python3 --version)"
           echo "Node:- $(node -v)"
           echo "Git:- $(git --version)"
