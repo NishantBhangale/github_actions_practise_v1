@@ -18,6 +18,9 @@ jobs:
           echo "workflow level: $APP_name"
           echo "job level: $ENVIRONMENT"
           echo "step level: $VERSION"
+          echo "-----------------GitHub context variable-------------------"
+          echo "Commit SHA: $GITHUB_SHA"
+          echo "Triggered by: $GITHUB_ACTOR"
   test:
     needs: [build]
     runs-on: ubuntu-latest
