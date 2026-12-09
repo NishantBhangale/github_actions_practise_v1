@@ -1,12 +1,23 @@
 name: multi-job
+
 on:
   workflow_dispatch:
+env:
+  APP_name: "my app"
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      ENVIRONMENT: staging
     steps:
       - name: build the code
-        run: echo "building the code"
+        env:
+          VERSION: 1.0.0
+        run: |
+          echo "building the code"
+          echo "workflow level: $APP_name"
+          echo "job level: $ENVIRONMENT"
+          echo "step level: $VERSION"
   test:
     needs: [build]
     runs-on: ubuntu-latest
