@@ -1,0 +1,19 @@
+name: multi-job
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: build the code
+        run: echo "building the code"
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: build the code
+        run: echo "testing the code"
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: build the code
+        run: echo "deploying the code"
