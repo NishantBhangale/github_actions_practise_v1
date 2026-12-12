@@ -21,4 +21,4 @@ jobs:
             context: .
             file: ./Dockerfile
             push: true
-            tags: ${{ vars.DOCKERHUB_USERNAME }}/nodeapp:latest
+            tags: ${{ vars.DOCKERHUB_USERNAME }}/repo:sha-${{ github.sha }}
