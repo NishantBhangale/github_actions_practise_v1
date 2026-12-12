@@ -24,16 +24,16 @@ MY_VAR=0
 
 ch2="${2:-}"
 if [ -z "$ch2" ]; then
-  read -p "Do you want to check Docker container status? (Yes/No): " ch2
+  read -p "Do you want to check podman status? (Yes/No): " ch2
 fi
 
 if [[ "$ch2" =~ ^[Yy]([Ee][Ss])?$ ]]; then
-  docker ps
+  podman ps
   if [ $? -ne 0 ]; then
     MY_VAR=1
   fi
 else
-  echo "Skipping Docker check."
+  echo "Skipping check."
 fi
 
 echo "MY_VAR is: $MY_VAR"
