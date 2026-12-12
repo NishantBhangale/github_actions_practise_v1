@@ -24,11 +24,11 @@ MY_VAR=0
 
 ch2="${2:-}"
 if [ -z "$ch2" ]; then
-  read -p "Do you want to check podman status? (Yes/No): " ch2
+  read -p "Do you want to check service status? (Yes/No): " ch2
 fi
 
 if [[ "$ch2" =~ ^[Yy]([Ee][Ss])?$ ]]; then
-  podman ps
+  my_service --status
   if [ $? -ne 0 ]; then
     MY_VAR=1
   fi
