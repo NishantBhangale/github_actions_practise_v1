@@ -15,5 +15,5 @@ jobs:
       - name: Fail job if Docker check failed
         if: env.MY_VAR == '1'
         run: |
-          echo "Error: Docker check failed (MY_VAR=$MY_VAR)"
+          echo "Error: Service check failed (MY_VAR=$MY_VAR)"
           exit 1
