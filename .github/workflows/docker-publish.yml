@@ -1,8 +1,8 @@
 name: docker-publish
 on:
   push:
-    branches:
-      - main
+    # branches:
+    #   - main
 
 jobs:
   docker-publish:
@@ -20,5 +20,5 @@ jobs:
         with:
             context: .
             file: ./Dockerfile
-            push: true
+            push: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
             tags: ${{ vars.DOCKERHUB_USERNAME }}/repo:sha-${{ github.sha }}
