@@ -33,7 +33,7 @@ if [[ "$ch2" =~ ^[Yy]([Ee][Ss])?$ ]]; then
     MY_VAR=1
   fi
 else
-  echo "Skipping check."
+  echo "Skipping checkk."
 fi
 
 echo "MY_VAR is: $MY_VAR"
