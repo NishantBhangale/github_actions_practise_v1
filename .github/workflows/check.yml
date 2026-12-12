@@ -12,7 +12,7 @@ jobs:
           pwd
           chmod +x checkpackageinstallations.sh
           ./checkpackageinstallations.sh "1" "Yes"
-      - name: Fail job if Docker check failed
+      - name: Fail job if Service check failed
         if: env.MY_VAR == '1'
         run: |
           echo "Error: Service check failed (MY_VAR=$MY_VAR)"
