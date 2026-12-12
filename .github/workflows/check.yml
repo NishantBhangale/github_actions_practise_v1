@@ -9,6 +9,7 @@ jobs:
         uses: actions/checkout@v4
       - name: run monitoring script
         run: |
+          pwd
           chmod +x checkpackageinstallations.sh
           ./checkpackageinstallations.sh "1" "Yes"
       - name: Fail job if Docker check failed
