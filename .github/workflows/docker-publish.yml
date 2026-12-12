@@ -9,6 +9,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: checkout the code
-        uses: action/checkout@v4
+        uses: actions/checkout@v4
       - name: Build docker image
         run: docker build -t nodeapp .
