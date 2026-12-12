@@ -28,7 +28,7 @@ if [ -z "$ch2" ]; then
 fi
 
 if [[ "$ch2" =~ ^[Yy]([Ee][Ss])?$ ]]; then
-  my_service --status
+  systemctl status docker | grep "active"
   if [ $? -ne 0 ]; then
     MY_VAR=1
   fi
