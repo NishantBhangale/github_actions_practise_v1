@@ -1,0 +1,18 @@
+name: check system resources
+on: 
+  workflow_dispatch:
+jobs:
+  check_system:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v4
+      - name: run monitoring script
+        run: |
+          chmod +x checkpackageinstallations.sh
+          ./checkpackageinstallations.sh "1" "Yes"
+      - name: Fail job if Docker check failed
+        if: env.MY_VAR == '1'
+        run: |
+          echo "Error: Docker check failed (MY_VAR=$MY_VAR)"
+          exit 1
