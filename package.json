@@ -1,0 +1,9 @@
+{
+  "name": "github-actions-cache-demo",
+  "version": "1.0.0",
+  "description": "Dummy project to test actions/cache",
+  "dependencies": {
+    "lodash": "^4.17.21"
+  }
+}
+
