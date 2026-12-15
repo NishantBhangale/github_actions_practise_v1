@@ -16,4 +16,5 @@ jobs:
     needs: [build]
     steps:
       - name: print build version
-        run: echo "the build version is ${{ needs.build.outputs.build_version }}"
+        run: |
+          echo "the build version is ${{ needs.build.outputs.build_version }}"
