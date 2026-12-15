@@ -11,3 +11,9 @@ jobs:
          environment: "production"
     secrets:
          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+  print_version:
+    runs-on: ubuntu-latest
+    needs: [build]
+    steps:
+      - name: print build version
+        run: echo "the build version is ${{ needs.build.outputs.build_version }}""

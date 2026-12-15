@@ -15,9 +15,15 @@ on:
       DOCKERHUB_TOKEN:
         description: 'Docker Hub access token'
         required: true
+    outputs:
+      build_version:
+        description: 'The build version'
+        value: ${{ jobs.build.outputs.build_version }}
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.generate_version.outputs.version }}
     steps:
       - name: code checkout
         uses: actions/checkout@v4
@@ -33,5 +39,12 @@ jobs:
             echo "Docker token is set: false"
             exit 1
           fi
+      - name: Generate version string
+        id: generate_version
+        run: |
+          SHORT_SHA="${GITHUB_SHA::7}"
+          VERSION="v1.0-${SHORT_SHA}"
+          echo "Generated version: $VERSION"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
 
