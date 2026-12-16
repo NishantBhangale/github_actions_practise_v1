@@ -37,6 +37,7 @@ runs:
         echo "greeted=true" >> "$GITHUB_OUTPUT"
 
      - name: Print date and runner OS
+       shell: bash
        run: |
           echo "Welcome!!! Hello from composite action"
           echo "Today's date is $(date +%d-%m-%y) and runner os is ${{ runner.os }}"
