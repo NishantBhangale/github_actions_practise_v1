@@ -1,0 +1,10 @@
+name: composite
+on:
+  workflow_dispatch:
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: greeting
+        uses: ./.github/actions/setup-and-greet

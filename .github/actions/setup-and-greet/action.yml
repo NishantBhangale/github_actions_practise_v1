@@ -1,0 +1,42 @@
+name: setup & greet
+description: this is action for setup and greet
+
+inputs:
+  name:
+    description: action app
+    required: true
+  langauge:
+    description: Greeting language (en, hi)
+    required: false
+    default: 'en'
+outputs:
+  greeted:
+    description: Set to true once the greeeting is done
+    value: ${{ steps.greet.outputs.greeted }}
+
+
+runs:
+  using: 'composite'
+  steps:
+     - name: Print greeting
+       id: greet
+       shell: bash
+       env:
+        INPUT_NAME: ${{ inputs.name }}
+        INPUT_LANG: ${{ inputs.language }}
+       run: |
+        case "$INPUT_LANG" in
+          en) GREETING="Hello" ;;
+          hi) GREETING="Namaste" ;;
+          mr) GREETING="Namaskar" ;;
+          es) GREETING="Hola" ;;
+          fr) GREETING="Bonjour" ;;
+          *)  GREETING="Hello" ;;
+        esac
+        echo "$GREETING, $INPUT_NAME!"
+        echo "greeted=true" >> "$GITHUB_OUTPUT"
+
+     - name: Print date and runner OS
+       run: |
+          echo "Welcome!!! Hello from composite action"
+          echo "Today's date is $(date +%d-%m-%y) and runner os is ${{ runner.os }}"
