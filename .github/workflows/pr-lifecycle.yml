@@ -1,0 +1,23 @@
+name: pr_lifecycle
+on:
+  pull_request:
+    branches:
+      - main
+    types: 
+      - opened
+      - synchronize
+      - reopened
+      - closed
+jobs:
+  pr_lifecycle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print pull request details
+        run: |
+          echo "event type: ${{ github.event.action }}"
+          echo "PR title is ${{ github.event.pull_request.title }}"
+          echo "PR author is ${{ github.event.pull_request.user.login }}"
+          echo "source branch is ${{ github.head_ref }} and target branch is ${{ github.base_ref }}"
+      - name: post-merge action
+        if: github.event.pull_request.merged == true
+        run: echo "PR merged into $GITHUB_BASE_REF! Running post-merge step"   
