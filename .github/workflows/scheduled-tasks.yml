@@ -1,0 +1,28 @@
+name: scheduled-tasks
+on:
+  schedule:
+    - cron: '30 2 * * 1' #(every Monday at 2:30 AM)
+    - cron: '0 */6 * * *' #(every 6 hours)
+jobs:
+  cron-scheduled:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v4
+      - name: check schedule trigger
+        run: |
+          echo "schedule event trigger is ${{ github.event.schedule }}"
+      - name: Health check
+        env:
+          HEALTH_URL: https://httpbin.org #${{ vars.APP_HEALTH_URL }}
+        run: |
+          STATUS_CODE=$(curl -s -o /dev/null -w "%{http_code}" "$HEALTH_URL")
+          echo "HTTP Status Code: $STATUS_CODE"
+
+          if [ "$STATUS_CODE" -ne 200 ]; then
+            echo "❌ Health check failed! Expected 200, got $STATUS_CODE"
+            exit 1
+          fi
+
+          echo "✅ Health check passed!"
+
