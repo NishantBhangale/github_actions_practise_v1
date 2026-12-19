@@ -1,0 +1,65 @@
+name: pr-checks
+on: 
+  pull_request:
+    branches:
+      - main
+    types: 
+      - opened
+      - synchronize
+      - reopened
+jobs:
+  file-size-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch_depth: 0
+      - name: Check for files larger than 1MB
+        run: |
+          MAX_BYTES=1048576 # 1 MiB (use 1000000 for strict 1 MB)
+          OVERSIZED=0
+
+          # List only Added (A), Copied (C), or Modified (M) files in the PR
+          while IFS= read -r -d '' file; do
+            if [ -f "$file" ]; then
+              FILE_SIZE=$(stat -c%s "$file")
+              if [ "$FILE_SIZE" -gt "$MAX_BYTES" ]; then
+                echo "❌ Error: '$file' is $((FILE_SIZE / 1024)) KB (exceeds 1 MB limit)"
+                OVERSIZED=1
+              fi
+            fi
+          done < <(git diff --name-only -z --diff-filter=ACM "origin/${{ github.base_ref }}...HEAD")
+
+          if [ "$OVERSIZED" -eq 1 ]; then
+            echo "One or more files in this PR exceed 1 MB."
+            exit 1
+          fi
+
+          echo "✅ All PR files are under 1 MB."
+      - name: branch-name-check
+        run: |
+          echo "branch name is ${{ github.head_ref }}"
+          BRANCH="${{ github.head_ref }}"
+          if [[ "$BRANCH" =~ ^(feature|fix|docs)/.+ ]]; then
+            echo "✅ Branch name '$BRANCH' is valid."
+          else
+            echo "❌ Error: Branch name '$BRANCH' must start with 'feature/', 'fix/', or 'docs/'."
+            exit 1
+          fi
+  pr-body-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check PR description
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          # Trim whitespace/newlines so spaces-only descriptions still trigger the warning
+          TRIMMED_BODY=$(echo "$PR_BODY" | tr -d '[:space:]')
+
+          if [ -z "$TRIMMED_BODY" ]; then
+            echo "::warning::Pull request description is empty. Please add context for reviewers."
+          else
+            echo "✅ PR description is provided."
+          fi
+    
