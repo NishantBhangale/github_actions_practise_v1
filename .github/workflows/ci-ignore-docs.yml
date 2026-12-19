@@ -1,0 +1,20 @@
+name: CI-Ignore-Docs)
+
+on:
+  push:
+    branches:
+      - 'main'
+      - 'release/*'
+    paths-ignore:
+      - '*.md'
+      - 'docs/**'
+
+jobs:
+  ci-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run CI pipeline
+        run: echo "Running CI on ${{ github.ref_name }} (non-doc files changed)"
