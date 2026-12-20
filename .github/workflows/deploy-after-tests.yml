@@ -11,7 +11,7 @@ jobs:
         env:
           CONCLUSION: ${{ github.event.workflow_run.conclusion }}
         run: |
-          if [ "$CONCLUSION" != "success" ]; then
+          if [ "$CONCLUSION" != "successs" ]; then
             echo "::warning::Triggering workflow did not succeed (conclusion: $CONCLUSION). Skipping deployment."
             exit 0 # Exits cleanly without marking deploy as failed
           fi
@@ -20,3 +20,6 @@ jobs:
       - name: print job name
         run: |
           echo "Job ID: ${{ github.job }}"
+      - name: Deploy application
+        if: github.event.workflow_run.conclusion == 'success'
+        run: echo "Deploying build from commit
