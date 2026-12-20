@@ -1,0 +1,14 @@
+name: Run Tests
+on:
+  push:
+    branches:
+      - main
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        uses: action/checkout@v4
+      - name: print job name
+        run: |
+          echo "Job ID: ${{ github.job }}"

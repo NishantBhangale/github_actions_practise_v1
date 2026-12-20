@@ -1,4 +1,4 @@
-name: CI-Ignore-Docs)
+name: CI-Ignore-Docs
 
 on:
   push:

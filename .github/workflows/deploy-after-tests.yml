@@ -1,0 +1,22 @@
+name: deploy-after-test
+on:
+  workflow_run:
+    workflows: ["Run Tests"]
+    types: [completed]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check triggering workflow conclusion
+        env:
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          if [ "$CONCLUSION" != "success" ]; then
+            echo "::warning::Triggering workflow did not succeed (conclusion: $CONCLUSION). Skipping deployment."
+            exit 0 # Exits cleanly without marking deploy as failed
+          fi
+
+          echo "✅ Triggering workflow succeeded! Proceeding with deployment..."
+      - name: print job name
+        run: |
+          echo "Job ID: ${{ github.job }}"
