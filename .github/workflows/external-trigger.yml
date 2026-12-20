@@ -1,0 +1,19 @@
+name: External Deploy Trigger
+
+on:
+  repository_dispatch:
+    types: [deploy-request]
+
+jobs:
+  handle-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print client payload
+        env:
+          TARGET_ENV: ${{ github.event.client_payload.environment }}
+        run: |
+          if [ -z "$TARGET_ENV" ]; then
+            echo "::warning::No environment provided in client_payload."
+          else
+            echo "Triggered deploy-request for environment: $TARGET_ENV"
+          fi
